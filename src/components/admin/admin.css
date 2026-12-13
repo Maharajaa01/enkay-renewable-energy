@@ -598,7 +598,7 @@
 .pp-actions { display: flex; align-items: center; gap: 8px; }
 .pp-err { margin: 8px 18px 0; }
 .pp-scroll { overflow: auto; background: #e9eeea; padding: 10px; flex: 1; }
-.pp-stage { width: max-content; margin: 0 auto; }
+.pp-stage { width: max-content; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
 
 .pp-sheet { box-sizing: border-box; background: #fff; color: #1b2a22; padding: 22px 24px 14px; font: 400 12.5px/1.5 'Inter', 'Manrope', Arial, sans-serif; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
 .pp-sheet table { width: 100%; border-collapse: collapse; }
@@ -641,8 +641,9 @@
   .pp-modal { width: auto; max-height: none; border-radius: 0; box-shadow: none; overflow: visible; display: block; }
   .pp-bar, .pp-err { display: none !important; }
   .pp-scroll { overflow: visible; padding: 0; background: none; }
-  .pp-stage { width: auto; zoom: 1; }
-  .pp-sheet { box-shadow: none; width: 194mm !important; min-height: 0 !important; height: 280mm !important; max-height: 280mm; overflow: hidden; padding: 3mm 4mm 2mm !important; break-after: avoid; page-break-after: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pp-stage { width: auto; zoom: 1; display: block; }
+  .pp-sheet:last-child { break-after: avoid; page-break-after: avoid; }
+  .pp-sheet { box-shadow: none; width: 194mm !important; min-height: 0 !important; height: 280mm !important; max-height: 280mm; overflow: hidden; padding: 3mm 4mm 2mm !important; break-after: page; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 .pp-logo { height: 62px; width: auto; max-width: 260px; object-fit: contain; display: block; }
@@ -684,3 +685,44 @@
 .pp-wm { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; user-select: none; z-index: 0; }
 .pp-wm img { width: 65%; max-width: 480px; aspect-ratio: 1 / 1; object-fit: contain; opacity: .07; }
 .pp-sheet > :not(.pp-wm):not(.pp-accent) { position: relative; z-index: 10; }
+
+/* Page numbers */
+.pp-sheet > .pp-pageno { position: absolute !important; right: 24px; bottom: 10px; font-size: 10px; font-weight: 600; color: #6b776f; letter-spacing: .04em; }
+
+/* Page 2 — Solar Financial Analytics */
+.pp-p2 { display: flex; flex-direction: column; padding-top: 34px !important; }
+.pp-kpis { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pp-kpis li { padding: 8px 10px; border-radius: 10px; background: linear-gradient(135deg, #ecfdf5, #f0fdf4); border: 1px solid rgba(167, 243, 208, .7); border-left: 4px solid #16A34A; }
+.pp-kpis li:last-child { background: #0B3D2E; border-color: #0B3D2E; border-left-color: #facc15; }
+.pp-kpis span { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4b5a51; }
+.pp-kpis b { display: block; margin-top: 2px; font-size: 15px; color: #0B3D2E; }
+.pp-kpis li:last-child span { color: #a7f3d0; }
+.pp-kpis li:last-child b { color: #facc15; }
+.pp-charts { display: flex; flex-direction: column; gap: 12px; }
+.pp-chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pp-card { background: rgba(255, 255, 255, .92); border: 1px solid rgba(167, 243, 208, .7); border-radius: 14px; padding: 12px 12px 8px; box-shadow: 0 1px 4px rgba(15, 76, 46, .08); break-inside: avoid; }
+.pp-card > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.pp-card h3 { margin: 0; font-size: 13.5px; font-weight: 800; color: #0f4c2e; }
+.pp-card h3::before { content: ''; display: inline-block; width: 4px; height: 12px; border-radius: 2px; background: #16A34A; margin-right: 7px; vertical-align: -1px; }
+.pp-card p { margin: 1px 0 0 11px; font-size: 10px; color: #64748b; }
+.pp-card svg { display: block; width: 100%; height: auto; }
+.pp-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; font-size: 9.5px; font-weight: 600; color: #334155; }
+.pp-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.pp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.pp-card .pp-empty { margin: 0; padding: 18px 14px; border: 1px dashed #86efac; border-radius: 10px; background: #f0fdf4; color: #166534; font-size: 11.5px; text-align: center; }
+.pp-card .pp-empty.is-lg { padding: 60px 40px; font-size: 13px; line-height: 1.6; }
+.pp-foot2 { margin-top: auto; padding-bottom: 14px; padding-right: 70px; }
+
+/* Vertical centring that survives html2canvas: single-line boxes use line-height:1 + symmetric padding */
+.pp-contact { padding: 9px 12px; }
+.pp-contact li { line-height: 1; align-items: center; gap: 7px; }
+.pp-contact i { display: flex; align-items: center; justify-content: center; line-height: 0; }
+.pp-contact i svg { display: block; }
+.pp-hero { padding: 13px 20px; }
+.pp-hero span, .pp-hero b { line-height: 1; display: block; }
+.pp-kpis li { padding: 10px 12px; }
+.pp-kpis span, .pp-kpis b { line-height: 1; }
+.pp-kpis b { margin-top: 6px; }
+.pp-kv th, .pp-kv td, .pp-list th, .pp-list td { padding: 5px 8px; line-height: 1.2; }
+.pp-grid th, .pp-grid td { padding: 5px 4px; line-height: 1.2; }
+.pp-pageno, .pp-tag, .pp-head-r p { line-height: 1.2; }

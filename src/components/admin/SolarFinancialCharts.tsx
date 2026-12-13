@@ -26,7 +26,7 @@ const W = 640, H = 300, PL = 64, PR = 16, PT = 24, PB = 44;
 const IW = W - PL - PR, IH = H - PT - PB;
 
 /** Compact Indian axis label: ₹12k, ₹1.6L, ₹2.5Cr. */
-function axisLabel(n: number): string {
+export function axisLabel(n: number): string {
   const a = Math.abs(n);
   const f = (v: number) => String(Math.round(v * 10) / 10);
   if (a >= 1e7) return `₹${f(n / 1e7)}Cr`;
@@ -36,7 +36,7 @@ function axisLabel(n: number): string {
 }
 
 /** Round the axis max up to a "nice" number so ticks are tidy. */
-function niceMax(v: number): number {
+export function niceMax(v: number): number {
   if (v <= 0) return 1;
   const p = Math.pow(10, Math.floor(Math.log10(v)));
   const m = v / p;
